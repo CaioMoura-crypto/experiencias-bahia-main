@@ -34,14 +34,15 @@ p{margin:0}
 .site-header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
 .site-header.solid{position:relative;background:var(--deep)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
-/* logo A (aprovada): sol nascendo + casco, nome empilhado mesmo tamanho */
+/* logo A (aprovada): sol nascendo + casco, nome empilhado com a mesma largura nas duas linhas */
 .brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);line-height:1}
 .brand-mark{width:48px;height:48px;flex:none}
 .brand-name{display:flex;flex-direction:column;line-height:1.04;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
-.brand-name span,.brand-name strong{font-size:20px;font-weight:800}
-.brand-name strong{letter-spacing:.24em}
+.brand-name span{font-size:20px;font-weight:800}
+.brand-name strong{font-size:28px;font-weight:800;letter-spacing:11.1px}
 .site-footer .brand-mark{width:54px;height:54px}
-.site-footer .brand-name span,.site-footer .brand-name strong{font-size:21px}
+.site-footer .brand-name span{font-size:21px}
+.site-footer .brand-name strong{font-size:29.4px;letter-spacing:11.7px}
 .main-nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .main-nav a{padding:8px 0;border-bottom:2px solid transparent}
 .main-nav a:hover,.main-nav a[aria-current="page"]{border-bottom-color:var(--sun)}
