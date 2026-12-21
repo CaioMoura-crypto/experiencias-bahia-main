@@ -11,8 +11,13 @@
   --wrap:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+/* fundo do documento na cor do footer (deep2): o overscroll do Safari
+   embaixo do footer não mostra faixa branca; no topo casa com o hero.
+   O papel das seções vive no <main>, então nada muda na página. */
+html{scroll-behavior:smooth;background:var(--deep2)}
+body{margin:0;background:var(--deep2);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+main{background:var(--paper)}
+main.section{min-height:100svh}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--sun);color:var(--sun-ink)}
@@ -354,6 +359,11 @@ html.stack-on main > section:not(:first-child){
   box-shadow:0 -12px 32px rgba(4,34,43,var(--stack-shadow,0));
 }
 html.stack-on main > section > *{opacity:var(--stack-opacity,1)}
+/* v8: pausa de scroll (runway) — espaçador invisível inserido pelo JS
+   atrás da seção grudada (fundo da mesma cor dela): a seção fica parada
+   e visível por mais 50svh de scroll antes de a próxima folha subir.
+   Só existe com stack-on; sem JS/reduced-motion não há pausa. */
+.stack-runway{height:50svh;pointer-events:none}
 /* footer é o último: borda superior RETA, sem rounded (v7i) */
 html.stack-on .site-footer{
   position:relative;
@@ -366,7 +376,9 @@ html.stack-on .site-footer{
 }
 
 /* ---------- v7 (prévia): footer limpo e simplesinho ---------- */
-.site-footer{padding:40px 0 24px}
+/* overflow:hidden corta o painel fechado do Instagram, que vazava
+   ~38px abaixo do footer e esticava a página (faixa clara no fim) */
+.site-footer{padding:40px 0 24px;overflow:hidden}
 .footer-top{display:flex;align-items:center;justify-content:space-between;
   gap:20px 40px;flex-wrap:wrap}
 .footer-nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;

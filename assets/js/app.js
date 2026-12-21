@@ -193,8 +193,34 @@ const WHATSAPP = '5571992535801';
   const footer = document.querySelector('.site-footer');
   const layers = footer ? [...sections, footer] : sections;
   document.documentElement.classList.add('stack-on');
-  sections.forEach((s, i) => { s.style.zIndex = String(i + 1); });
-  if (footer) footer.style.zIndex = String(sections.length + 1);
+  /* folhas de 10 em 10; o espaçador de pausa (v8) fica logo ATRÁS da
+     seção que ele prolonga (z dela − 1), acima das anteriores */
+  sections.forEach((s, i) => { s.style.zIndex = String((i + 1) * 10); });
+  if (footer) footer.style.zIndex = String((sections.length + 1) * 10);
+
+  /* Pausa de scroll (v8, pedido do Caio no aparelho): espaçador de
+     50svh atrás da seção grudada, com o fundo da mesma cor dela — a
+     seção fica parada e visível por esse tanto de scroll antes de a
+     próxima folha começar a cobrir. Sem espaço em branco: o que se vê
+     durante a pausa é a própria seção (e a extensão da cor dela).
+     SÓ depois da seção de destinos da home (card do Morro de São
+     Paulo): depois da pausa, a folha final — seção do anfitrião +
+     footer colados, distâncias naturais da v7 — sobe por cima.
+     Sem pausa antes do footer em nenhuma página. */
+  const addRunway = (after, z) => {
+    const spacer = document.createElement('div');
+    spacer.className = 'stack-runway';
+    spacer.setAttribute('aria-hidden', 'true');
+    spacer.style.position = 'relative';
+    spacer.style.zIndex = String(z);
+    spacer.style.background = getComputedStyle(after).backgroundColor;
+    after.after(spacer);
+  };
+  const morroImg = document.querySelector('main > section img[alt*="Morro de São Paulo"]');
+  const morroSection = morroImg ? morroImg.closest('section') : null;
+  if (morroSection && sections.indexOf(morroSection) < sections.length - 1) {
+    addRunway(morroSection, (sections.indexOf(morroSection) + 1) * 10 - 1);
+  }
 
   let vh = window.innerHeight;
   let lastWidth = window.innerWidth;
