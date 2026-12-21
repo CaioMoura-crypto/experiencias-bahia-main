@@ -37,18 +37,11 @@ p{margin:0}
 .menu-toggle{display:none;background:none;border:0;padding:12px 4px;cursor:pointer}
 .menu-toggle span{display:block;width:26px;height:3px;background:#fff;margin:5px 0}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
-  padding:14px 26px;border-radius:4px;border:2px solid transparent;
-  font:700 16px var(--sans);cursor:pointer;
-  transition:transform 160ms var(--ease-out),background 160ms var(--ease-out)}
+/* ---------- buttons: base neutra, tamanho/cor/corte vêm do nível (v5, fim do arquivo) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:2px solid transparent;font-family:var(--sans);cursor:pointer;text-align:center;
+  transition:transform 160ms var(--ease-out),background 160ms var(--ease-out),color 160ms var(--ease-out)}
 .btn:active{transform:scale(.97)}
-.btn-sun{background:var(--sun);color:var(--sun-ink)}
-.btn-sun:hover{background:#ffc93c}
-.btn-deep{background:var(--deep);color:#fff}
-.btn-deep:hover{background:var(--sea)}
-.btn-ghost{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
-.btn-ghost:hover{background:rgba(255,255,255,.14)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep2)}
@@ -274,4 +267,64 @@ p{margin:0}
 @media(max-width:680px){
   .bg-pos-village,.bg-pos-farol{object-position:center}
   .pos-itaparica{transform:scale(1.14);transform-origin:50% 90%}
+}
+
+/* ---------- v4 (prévia): texto curto no celular ---------- */
+.txt-short{display:none}
+@media(max-width:680px){
+  .txt-full{display:none}
+  .txt-short{display:inline}
+  .hide-mobile{display:none!important}
+  .section{padding:52px 0}
+  .lead{font-size:17px;line-height:1.55}
+  .hero .lead{margin-top:16px}
+  .hero-actions{margin-top:26px}
+  .site-footer{padding:48px 0 24px}
+  .footer-grid{gap:26px;padding-bottom:32px}
+  .page-hero.photo-band{padding:64px 0 48px}
+}
+
+/* ---------- v5 (prévia): hierarquia de botões em 3 níveis ----------
+   Nível 1 converte (WhatsApp): verde sólido, maior, canto quase reto.
+   Nível 2 navega a seção: sólido petróleo/branco, médio, canto 10px.
+   Nível 3 age dentro do card: contornado, menor, canto 16px.
+   Verde só no nível 1; nenhum nível é pílula nem leva seta. */
+.btn-1{min-height:62px;padding:17px 34px;border-radius:2px;
+  background:#1a9e4f;color:#fff;font-weight:800;font-size:17px;letter-spacing:.01em;
+  box-shadow:0 12px 28px rgba(6,46,58,.28)}
+.btn-1:hover{background:#148544}
+.btn-2{min-height:52px;padding:13px 27px;border-radius:10px;
+  background:var(--deep);color:#fff;font-weight:700;font-size:16px}
+.btn-2:hover{background:var(--sea)}
+.btn-2-white{background:#fff;color:var(--deep);box-shadow:0 8px 20px rgba(6,46,58,.18)}
+.btn-2-white:hover{background:#e8f1ee}
+.btn-3{min-height:46px;padding:10px 20px;border-radius:16px;
+  background:transparent;border-color:var(--deep);color:var(--deep);
+  font-weight:700;font-size:15px}
+.btn-3:hover{background:var(--deep);color:#fff}
+
+/* ---------- v6 (prévia): botão flutuante de WhatsApp móvel ----------
+   Bolinha verde (mesmo verde do nível 1), arrastável, gruda na lateral
+   mais próxima e lembra a posição. Começa escondida; o JS revela só
+   quando o CTA do hero sai de vista (some no topo e no rodapé). */
+.wa-float{position:fixed;z-index:30;width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#1a9e4f;color:#fff;box-shadow:0 10px 26px rgba(6,46,58,.35);
+  right:calc(16px + env(safe-area-inset-right,0px));
+  top:50%;margin-top:-28px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(14px) scale(.88);
+  transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;
+  touch-action:none;cursor:grab;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.wa-float svg{width:29px;height:29px;fill:currentColor;pointer-events:none}
+.wa-float.is-visible{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateY(0) scale(1);
+  transition:opacity .35s ease,transform .35s ease,visibility 0s}
+.wa-float.is-dragging{cursor:grabbing;transition:none;transform:scale(1.06)}
+.wa-float.is-snapping{transition:left .32s ease,right .32s ease,top .32s ease,opacity .35s ease,transform .35s ease,visibility 0s}
+.wa-float:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgba(26,158,79,.55)}
+@media (prefers-reduced-motion:reduce){
+  .wa-float,.wa-float.is-visible,.wa-float.is-snapping{transition:opacity .15s ease,visibility 0s}
+  .wa-float{transform:none}
 }
