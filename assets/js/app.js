@@ -96,10 +96,18 @@ const WHATSAPP = '5571992535801';
     visible = show;
     btn.classList.toggle('is-visible', show);
   };
+  /* Com o scroll empilhando (v7) o hero/cabeçalho gruda na tela, então
+     o gatilho é a posição do CTA no documento, não o rect na tela:
+     passou do ponto onde ele sairia de vista, o flutuante aparece. */
+  const docBottom = (el) => {
+    let y = el.offsetHeight;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  };
+  let triggerBottom = docBottom(trigger);
   const update = () => {
-    const t = trigger.getBoundingClientRect();
-    if (t.bottom < -24) pastTrigger = true;
-    else if (t.bottom > 24) pastTrigger = false;
+    if (window.scrollY > triggerBottom + 24) pastTrigger = true;
+    else if (window.scrollY < triggerBottom - 24) pastTrigger = false;
     if (footer) {
       const f = footer.getBoundingClientRect();
       if (f.top < window.innerHeight - 72) footerNear = true;
@@ -122,7 +130,7 @@ const WHATSAPP = '5571992535801';
   if (footer) io.observe(footer);
   submits.forEach((s) => io.observe(s));
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', () => { dock(); schedule(); });
+  window.addEventListener('resize', () => { triggerBottom = docBottom(trigger); dock(); schedule(); });
   update();
 
   /* arrastar (mouse e toque via Pointer Events) */
@@ -169,4 +177,93 @@ const WHATSAPP = '5571992535801';
   btn.addEventListener('click', (e) => {
     if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); }
   });
+})();
+
+/* Scroll empilhando (v7, prévia) — mesma mecânica da rota /simples da
+   Loja de Celulares: cada seção de <main> é sticky com z-index crescente
+   e a seguinte sobe por cima cobrindo a anterior, que esmaece.
+   O top é calculado por seção: min(0, altura da tela − altura da seção),
+   então seção mais alta que a tela rola inteira antes de grudar alinhada
+   pela base — nada corta, nada prende. O rodapé entra por cima também.
+   Reduced-motion: não liga, scroll normal. Sem JS: scroll normal. */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sections = [...document.querySelectorAll('main > section')];
+  if (sections.length < 2) return;
+  const footer = document.querySelector('.site-footer');
+  const layers = footer ? [...sections, footer] : sections;
+  document.documentElement.classList.add('stack-on');
+  sections.forEach((s, i) => { s.style.zIndex = String(i + 1); });
+  if (footer) footer.style.zIndex = String(sections.length + 1);
+
+  let vh = window.innerHeight;
+  let lastWidth = window.innerWidth;
+  const measure = () => {
+    vh = window.innerHeight;
+    for (const s of sections) {
+      const top = Math.min(0, vh - s.offsetHeight);
+      s.style.setProperty('--stack-top', `${top.toFixed(1)}px`);
+    }
+    sync();
+  };
+  let frame = 0;
+  const sync = () => {
+    frame = 0;
+    layers.forEach((layer, i) => {
+      const rect = layer.getBoundingClientRect();
+      /* sombra da folha proporcional à entrada dela na tela */
+      if (i > 0) {
+        const entry = Math.min(1, Math.max(0, (vh - rect.top) / 64));
+        layer.style.setProperty('--stack-shadow', (0.22 * entry).toFixed(3));
+      }
+      /* esmaece conforme a próxima folha cobre esta */
+      const next = layers[i + 1];
+      if (next) {
+        const nextTop = next.getBoundingClientRect().top;
+        const progress = Math.min(1, Math.max(0, (vh - nextTop) / Math.max(1, vh)));
+        layer.style.setProperty('--stack-opacity', (1 - 0.45 * progress).toFixed(3));
+      }
+    });
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(sync); };
+  window.addEventListener('scroll', queue, { passive: true });
+  /* Barra do Safari sumindo/voltando muda só a altura: ignorar variação
+     pequena para o top grudado não oscilar; remediar em rotação/largura. */
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== lastWidth || Math.abs(window.innerHeight - vh) > 140) {
+      lastWidth = window.innerWidth;
+      measure();
+    } else {
+      queue();
+    }
+  });
+  window.addEventListener('load', measure);
+  measure();
+})();
+
+/* Instagram colapsável do footer (v7, prévia): ícone abre painel com os
+   dois perfis do anfitrião; fecha clicando fora, com Esc ou no ícone. */
+(() => {
+  const wrap = document.querySelector('.footer-ig');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.footer-ig-btn');
+  const panel = wrap.querySelector('.footer-ig-panel');
+  const setOpen = (open) => {
+    panel.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!panel.classList.contains('is-open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  panel.addEventListener('click', () => setOpen(false));
 })();

@@ -328,3 +328,105 @@ p{margin:0}
   .wa-float,.wa-float.is-visible,.wa-float.is-snapping{transition:opacity .15s ease,visibility 0s}
   .wa-float{transform:none}
 }
+
+/* ---------- v7 (prévia): scroll empilhando, igual à /simples da Loja
+   de Celulares — cada seção gruda (sticky) e a seguinte sobe por cima
+   cobrindo a anterior, que esmaece via --stack-opacity (JS leve).
+   O top de cada seção é calculado no JS: seção mais alta que a tela
+   rola inteira antes de grudar alinhada pela base, sem cortar nada.
+   Só vale com html.stack-on (JS liga; reduced-motion não liga). */
+html.stack-on main > section{
+  position:sticky;
+  top:var(--stack-top,0px);
+  background:var(--paper);
+}
+html.stack-on main > section.band-white{background:#fff}
+html.stack-on main > section.band-deep,
+html.stack-on main > section.page-hero{background:var(--deep)}
+html.stack-on main > section.hero,
+html.stack-on main > section.photo-band,
+html.stack-on main > section.detail-cover{background:var(--deep2)}
+/* folha que sobe: canto superior arredondado (28px) — Caio gosta do
+   rounded nas seções (v7i) + sombra discreta que só ganha força
+   quando ela entra (JS) */
+html.stack-on main > section:not(:first-child){
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -12px 32px rgba(4,34,43,var(--stack-shadow,0));
+}
+html.stack-on main > section > *{opacity:var(--stack-opacity,1)}
+/* footer é o último: borda superior RETA, sem rounded (v7i) */
+html.stack-on .site-footer{
+  position:relative;
+  border-radius:0;
+  box-shadow:0 -12px 32px rgba(4,34,43,var(--stack-shadow,0));
+}
+@media (prefers-reduced-motion:reduce){
+  html.stack-on main > section{position:relative;top:auto}
+  html.stack-on main > section > *{opacity:1}
+}
+
+/* ---------- v7 (prévia): footer limpo e simplesinho ---------- */
+.site-footer{padding:40px 0 24px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;
+  gap:20px 40px;flex-wrap:wrap}
+.footer-nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;
+  font-size:15px;font-weight:600}
+.footer-nav a{padding:6px 0}
+.footer-nav a:hover{color:var(--sun)}
+.footer-nav a.footer-wa{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;margin:-8px 0}
+.footer-nav a.footer-wa svg{width:30px;height:30px;display:block;
+  transition:transform .2s var(--ease-out)}
+.site-footer .credits{margin-top:24px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:12.5px;line-height:1.5;color:#7e9891}
+@media(max-width:680px){
+  .site-footer{padding:32px 0 20px}
+  .footer-top{flex-direction:column;align-items:flex-start;gap:16px}
+  .footer-nav{gap:4px 20px;font-size:15px}
+  .site-footer .credits{margin-top:20px;padding-top:14px}
+}
+
+/* animação de entrada do hero não pode travar a opacidade do fade */
+html.stack-on .hero-inner{animation-fill-mode:backwards}
+
+/* ---------- v7 (prévia): Instagram colapsável no footer ----------
+   Ícone ao lado do WhatsApp; clicar abre painelzinho acima dele com
+   os dois perfis do anfitrião para selecionar. */
+.footer-ig{position:relative;display:inline-flex}
+.footer-ig-btn{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;margin:-8px 0;background:none;border:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.footer-ig-btn svg{width:30px;height:30px;display:block;
+  transition:transform .2s var(--ease-out)}
+.footer-ig-panel{position:absolute;right:-8px;bottom:calc(100% + 14px);z-index:5;
+  width:max-content;min-width:232px;padding:6px;
+  background:#0a3542;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  box-shadow:0 18px 44px rgba(0,0,0,.42);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .28s var(--ease-out),transform .28s var(--ease-out),visibility 0s linear .28s}
+.footer-ig-panel.is-open{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateY(0);
+  transition:opacity .28s var(--ease-out),transform .28s var(--ease-out),visibility 0s}
+.footer-ig-panel a{display:flex;align-items:center;gap:10px;
+  padding:13px 14px;border-radius:6px;font-family:var(--sans);
+  font-size:14px;font-weight:600;letter-spacing:.01em;color:#e8f1ee}
+.footer-ig-panel a:hover{background:rgba(255,255,255,.08);color:#fff}
+.footer-ig-panel a svg{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:reduce){
+  .footer-ig-panel,.footer-ig-panel.is-open{transition:opacity .12s ease,visibility 0s}
+}
+
+/* v7f: ícones do footer = mesmos da Linha Branca (IG gradiente em
+   contorno + WhatsApp preenchido #25d366); painel abre ABAIXO dos
+   ícones empurrando o © — não cobre marca nem navegação. */
+.footer-nav a.footer-wa svg{width:29px;height:29px;fill:#25d366}
+.footer-ig-panel{right:-8px;bottom:auto;top:calc(100% + 12px);
+  transform:translateY(-8px)}
+.footer-ig-panel.is-open{transform:translateY(0)}
+.site-footer .credits{transition:margin-top .28s var(--ease-out)}
+.site-footer:has(.footer-ig-panel.is-open) .credits{margin-top:148px}
+@media (prefers-reduced-motion:reduce){
+  .site-footer .credits{transition:none}
+}
