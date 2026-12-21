@@ -34,8 +34,13 @@ p{margin:0}
 .site-header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
 .site-header.solid{position:relative;background:var(--deep)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
-.brand{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.03em;line-height:1.05}
-.brand small{display:block;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:2px}
+/* logo A (aprovada): sol nascendo + casco, nome empilhado */
+.brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);line-height:1}
+.brand-mark{width:48px;height:48px;flex:none}
+.brand-name{display:flex;flex-direction:column}
+.brand-name span{font-size:17.5px;font-weight:700;letter-spacing:-.02em}
+.brand-name strong{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:1px}
+.site-footer .brand-mark{width:54px;height:54px}
 .main-nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .main-nav a{padding:8px 0;border-bottom:2px solid transparent}
 .main-nav a:hover,.main-nav a[aria-current="page"]{border-bottom-color:var(--sun)}
