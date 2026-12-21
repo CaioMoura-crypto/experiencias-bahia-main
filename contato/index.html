@@ -1,1 +1,86 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Fale com a equipe da Experiências Bahia e solicite informações sobre as atividades."><title>Contato | Experiências Bahia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/styles.css?v=nav-20261109-v14"><script defer src="/assets/js/content.js"></script><script defer src="/assets/js/app.js"></script></head><body data-page="contact"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div id="site-header"></div><main id="conteudo"><section class="page-hero"><div class="container"><p class="eyebrow">VAMOS CONVERSAR</p><h1>Seu próximo capítulo<br><em>começa com uma mensagem.</em></h1><p>Consulte uma experiência, tire dúvidas ou apresente uma ideia. Detalhes da atividade serão confirmados diretamente antes de qualquer reserva.</p></div></section><section class="section"><div class="container contact-grid"><div><p class="eyebrow">FALE COM A GENTE</p><h2>Atendimento direto,<br>sem complicação.</h2><p>Para consultar uma experiência, informe a data desejada e o número de participantes. A solicitação não confirma disponibilidade nem gera cobrança.</p><a class="button button-dark" href="#" data-whatsapp-link>Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a><p class="contact-details"><strong>WhatsApp</strong><br><span data-contact="phone"></span><br><br><strong>E-mail</strong><br><a data-contact="email"></a></p></div><form class="form-card" id="booking-form"><h2>Solicitar uma reserva</h2><p class="form-intro">Este formulário prepara uma mensagem no WhatsApp. Não é confirmação de reserva nem pagamento.</p><label>Experiência de interesse *<select name="experience" id="booking-experience" required><option value="">Selecione</option></select></label><label>Data desejada<input name="date" type="date"></label><label>Quantidade de participantes *<input name="people" type="number" min="1" max="100" required></label><label>Seu nome *<input name="name" autocomplete="name" required maxlength="100"></label><label>Perguntas ou observações<textarea name="notes" rows="4" maxlength="1000"></textarea></label><button class="button button-dark" type="submit">Enviar consulta pelo WhatsApp <span aria-hidden="true">↗</span></button><p class="form-status" aria-live="polite"></p></form></div></section><section class="section section-sand"><div class="container social-section"><div><p class="eyebrow">ACOMPANHE</p><h2>Histórias da Bahia,<br><em>por aqui também.</em></h2></div><div id="social-links" class="social-links"></div></div></section></main><div id="site-footer"></div></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato — Experiências Bahia</title>
+<meta name="description" content="Consulte datas e combine sua experiência pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<header class="site-header solid">
+  <div class="wrap nav">
+    <a class="brand" href="/">Experiências Bahia<small>Ilha · Mar · Bahia</small></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="menu" aria-label="Navegação principal"><a href="/experiencias/">Experiências</a><a href="/roteiros/">Roteiros</a><a href="/sobre/">Sobre</a><a href="/anfitrioes/">Seja um anfitrião</a><a href="/contato/" aria-current="page">Contato</a></nav>
+  </div>
+</header>
+<main>
+<section class="page-hero photo-band"><img class="bg bg-pos-farol" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg/1280px-Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg" alt=""><div class="wrap"><h1>Fale com a plataforma e combine o dia.</h1><p class="lead">Consulta de reserva, dúvida sobre um destino ou proposta de anfitrião: o caminho é o WhatsApp. A confirmação de data, ponto de encontro e valor acontece na conversa, antes de qualquer pagamento.</p></div></section>
+
+<section class="section tight"><div class="wrap split" style="align-items:start">
+  <div>
+    <h2>Consultar uma experiência</h2>
+    <p style="margin-top:18px">Diga qual experiência você quer, a data que tem em mente e quantas pessoas vão. Se ainda não sabe, conta o que procura que a gente indica o destino certo — Itaparica, Baía, Salvador ou o novo Morro de São Paulo.</p>
+    <div class="contact-ways">
+      <a href="https://wa.me/5571992535801?text=Ol%C3%A1%21%20Quero%20consultar%20uma%20experi%C3%AAncia.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">WhatsApp <span>reserva e dúvidas</span></a>
+      <a href="/anfitrioes/">Sou anfitrião <span>apresentar proposta</span></a>
+      <div>Destinos <span>Itaparica · Salvador · Baía · Morro de São Paulo</span></div>
+    </div>
+  </div>
+  <form class="form-card" id="booking-form">
+    <h3>Montar minha consulta</h3>
+    <p class="sub">Preencha e a mensagem chega pronta no WhatsApp.</p>
+    <div class="field"><label for="b-exp">Experiência</label>
+      <select id="b-exp" name="experience">
+        <option>Um dia inteiro no mar, do embarque ao prato</option>
+        <option>Mergulho e exploração marinha</option>
+        <option>Pesca artesanal</option>
+        <option>Passeios de barco</option>
+        <option>Sabores da costa baiana</option>
+        <option>Morro de São Paulo — quero saber dos passeios</option>
+        <option>Ainda não sei, quero uma indicação</option>
+      </select></div>
+    <div class="field"><label for="b-date">Data desejada</label><input id="b-date" name="date" type="date"></div>
+    <div class="field"><label for="b-people">Quantas pessoas</label><input id="b-people" name="people" type="number" min="1" inputmode="numeric" placeholder="Ex.: 4"></div>
+    <div class="field"><label for="b-name">Seu nome</label><input id="b-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="b-notes">Perguntas ou observações</label><textarea id="b-notes" name="notes"></textarea></div>
+    <button class="btn btn-sun" type="submit" style="width:100%">Enviar consulta pelo WhatsApp</button>
+    <p class="form-status" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">Experiências Bahia<small>Ilha · Mar · Bahia</small></a>
+        <p>Projeto independente que aproxima visitantes de anfitriões locais da costa baiana.</p>
+      </div>
+      <nav class="footer-links" aria-label="Explore">
+        <strong>Explore</strong>
+        <a href="/experiencias/">Experiências</a>
+        <a href="/roteiros/">Roteiros</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="/anfitrioes/">Seja um anfitrião</a>
+      </nav>
+      <div class="footer-links">
+        <strong>Reserva e contato</strong>
+        <a href="https://wa.me/5571992535801?text=Ol%C3%A1%21%20Quero%20consultar%20uma%20experi%C3%AAncia.%20Pode%20me%20passar%20as%20op%C3%A7%C3%B5es%20e%20datas%3F" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+        <a href="https://wa.me/5571992535801?text=Ol%C3%A1%21%20Quero%20falar%20com%20a%20plataforma%20Experi%C3%AAncias%20Bahia." target="_blank" rel="noopener">Falar com a plataforma</a>
+        <span>Itaparica · Salvador · Baía de Todos-os-Santos · Morro de São Paulo</span>
+      </div>
+    </div>
+    <p class="credits">Fotos dos lugares: Wikimedia Commons — Salvador, Ridiculopathy (CC0); Farol da Barra, Paul R. Burley (CC BY-SA 4.0); Ponta de Areia/Itaparica, Gleidson Santos/MTur (domínio público); Itaparica vista de cima, Felipe Peixoto Brito (CC BY-SA 4.0); Baía de Todos-os-Santos, Alfredo J. G. A. Borba (CC BY-SA 4.0); Morro de São Paulo, Naassom Azevedo (CC0) e Rômulo Ferreira (CC BY 2.0). Detalhes em <a href="/CREDITOS-FOTOS.md">CREDITOS-FOTOS.md</a>.</p>
+    <div class="footer-bottom">
+      <span>© Experiências Bahia · Projeto independente.</span>
+      <span>Atividades dependem de clima, maré, regras locais e confirmação prévia.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

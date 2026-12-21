@@ -1,36 +1,23 @@
 # Experiências Bahia
 
-Plataforma independente de experiências turísticas na Ilha de Itaparica, Salvador e Baía de Todos-os-Santos. Site estático preparado para publicação no Cloudflare Pages.
+Plataforma independente de experiências turísticas na Ilha de Itaparica, Salvador, Baía de Todos-os-Santos e Morro de São Paulo. Site estático, sem build, preparado para o Cloudflare Pages.
 
-## Desenvolvimento local
+## Estrutura
 
-Abra `index.html` no navegador ou sirva a pasta com um servidor estático. Não há dependências de build.
+- `index.html` e pastas `experiencias/`, `experiencia/`, `roteiros/`, `sobre/`, `anfitrioes/`, `contato/` — páginas (HTML direto, sem framework)
+- `assets/css/styles.css` — estilos
+- `assets/js/app.js` — menu mobile e formulários que abrem o WhatsApp
+- `assets/images/` — fotos próprias do anfitrião
+- `CREDITOS-FOTOS.md` — fonte, autor e licença das fotos de lugares do Wikimedia Commons
 
-## Publicação no Cloudflare Pages
+## Como rodar
 
-1. No Cloudflare, crie um projeto Pages conectado a este repositório.
-2. Selecione a branch `main`.
-3. Framework preset: **None**.
-4. Build command: deixe vazio.
-5. Build output directory: `/`.
+Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e abra no navegador. Não há dependências de build.
 
-Nenhuma senha ou token deve ser colocado nos arquivos do site.
+## Publicação (Cloudflare Pages)
 
-## Edição de conteúdo
+Projeto Pages conectado a este repositório, branch `main`, framework preset **None**, build command vazio, output directory `/`.
 
-Edite `assets/js/content.js` para alterar nome provisório da marca, textos, contato, experiências, destinos e informações comerciais. Valores e disponibilidade não confirmados ficam identificados como **A confirmar**.
+## Reservas e contato
 
-## Fotografias
-
-O mapa editorial das oito imagens está em `assets/images/photo-map.json`. Os arquivos recebidos estão em `assets/images/` e parte deles já está vinculada às experiências, capas e regiões no arquivo `assets/js/content.js`. As imagens restantes podem ser associadas quando houver uma correspondência editorial adequada. Não foram utilizadas imagens genéricas nem arquivos fictícios.
-
-Algumas imagens documentais externas são carregadas do Wikimedia Commons por enquanto. Os créditos e licenças estão nas páginas de origem: [Barco na Baía de Todos-os-Santos](https://commons.wikimedia.org/wiki/File:Barco_na_Baia_de_Todos_os_Santos.jpg), [O Pescador de Baiacu](https://commons.wikimedia.org/wiki/File:O_Pescador_de_Baiacu.jpg), [Ilha de Itaparica](https://commons.wikimedia.org/wiki/File:Ilha_de_Itaparica,_Bahia.jpg) e [Moqueca de Ilha de Maré](https://commons.wikimedia.org/wiki/File:Moqueca-_Ilha_de_Maré._Foto_Tatiana_Azeviche_Setur_(31969364150).jpg). Antes da publicação comercial, recomenda-se copiar os arquivos para `assets/images/` e manter os créditos visíveis no rodapé ou em uma página de créditos.
-
-## Reservas e formulários
-
-Os pedidos de reserva e interesse de anfitriões são encaminhados ao WhatsApp informado no conteúdo. O site não processa pagamentos nem armazena cadastros. O formulário de anfitriões não publica dados: a mensagem é enviada para análise administrativa.
-
-## Privacidade e segurança
-
-Antes da operação comercial, revise os termos e a política de privacidade, confirme informações de cada atividade e valide licenças, autorizações, capacidade e condições de segurança aplicáveis.
-# experiencias-bahia-main
+Botões de consulta e formulários abrem o WhatsApp comercial da plataforma com mensagem pré-preenchida. O site não processa pagamentos nem armazena cadastros. Nenhuma senha ou token deve ser colocado nos arquivos do site.
