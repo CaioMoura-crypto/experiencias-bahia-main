@@ -461,3 +461,28 @@ html.stack-on .hero-inner{animation-fill-mode:backwards}
    Morro e Baía já são ~3:2; Salvador (16:9) perde só as bordas
    laterais, Elevador Lacerda inteiro no quadro. */
 .terr .ph,.route-row .ph{height:auto;min-height:0;aspect-ratio:1280/851}
+
+/* ---------- v16 (prévia): seção intro em tela cheia, foto atrás ---------- */
+.intro-full{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep2);color:#fff}
+.intro-full>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.intro-full::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,34,43,.28) 0,rgba(4,34,43,0) 32%,rgba(4,34,43,.55) 58%,rgba(4,34,43,.94) 100%)}
+.intro-full-inner{position:relative;z-index:2;padding:40px 0 36px}
+.intro-full .intro-copy{max-width:640px}
+.intro-full h2{font-size:clamp(34px,4.4vw,52px)}
+.intro-full .intro-copy p{margin-top:16px;font-size:17px;line-height:1.6;color:#e6efec;max-width:56ch}
+.intro-full .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:28px;border-top:1px solid rgba(255,255,255,.35)}
+.intro-full .facts li{flex-direction:column;gap:3px;padding:14px 0 2px;border-bottom:0;font-size:15px;line-height:1.45}
+.intro-full .facts strong{min-width:0;color:#a9d8d2}
+.intro-full .facts span{color:#fff}
+html.stack-on main > section.intro-full{background:var(--deep2)}
+@media(max-width:680px){
+  .intro-full>img.bg{width:100%;object-position:38% 12%}
+  .intro-full-inner{padding:32px 0 28px}
+  .intro-full h2{font-size:34px}
+  .intro-full .intro-copy p{font-size:16px;line-height:1.55;margin-top:12px}
+  .intro-full .facts{grid-template-columns:1fr;margin-top:20px}
+  .intro-full .facts li{flex-direction:row;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+  .intro-full .facts li:last-child{border-bottom:0;padding-bottom:0}
+  .intro-full .facts strong{flex:none}
+  .intro-full .facts span{text-align:right}
+}
