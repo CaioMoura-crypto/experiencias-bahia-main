@@ -285,11 +285,11 @@ p{margin:0}
 }
 
 /* ---------- v5 (prévia): hierarquia de botões em 3 níveis ----------
-   Nível 1 converte (WhatsApp): verde sólido, maior, canto quase reto.
+   Nível 1 converte (WhatsApp): verde sólido, maior, canto 10px.
    Nível 2 navega a seção: sólido petróleo/branco, médio, canto 10px.
    Nível 3 age dentro do card: contornado, menor, canto 16px.
    Verde só no nível 1; nenhum nível é pílula nem leva seta. */
-.btn-1{min-height:62px;padding:17px 34px;border-radius:2px;
+.btn-1{min-height:62px;padding:17px 34px;border-radius:10px;
   background:#1a9e4f;color:#fff;font-weight:800;font-size:17px;letter-spacing:.01em;
   box-shadow:0 12px 28px rgba(6,46,58,.28)}
 .btn-1:hover{background:#148544}
