@@ -448,3 +448,9 @@ html.stack-on .hero-inner{animation-fill-mode:backwards}
    (1280x851), sem corte lateral no celular nem no desktop. */
 .terr .ph.ph-itaparica,.route-row .ph.ph-itaparica{height:auto;min-height:0;aspect-ratio:1280/851}
 .ph-itaparica img.pos-itaparica{object-position:center;transform:none}
+
+/* v9b (prévia): quadro de foto igual em todos os cards de destino
+   (home e Roteiros) na proporção natural de Itaparica, 1280/851.
+   Morro e Baía já são ~3:2; Salvador (16:9) perde só as bordas
+   laterais, Elevador Lacerda inteiro no quadro. */
+.terr .ph,.route-row .ph{height:auto;min-height:0;aspect-ratio:1280/851}
