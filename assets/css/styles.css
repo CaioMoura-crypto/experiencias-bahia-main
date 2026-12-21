@@ -442,3 +442,9 @@ html.stack-on .hero-inner{animation-fill-mode:backwards}
 @media (prefers-reduced-motion:reduce){
   .site-footer .credits{transition:none}
 }
+
+/* v9 (prévia): foto de Itaparica (Ponta de Areia) inteira no card.
+   Sem o zoom da .pos-itaparica e quadro na proporção natural da foto
+   (1280x851), sem corte lateral no celular nem no desktop. */
+.terr .ph.ph-itaparica,.route-row .ph.ph-itaparica{height:auto;min-height:0;aspect-ratio:1280/851}
+.ph-itaparica img.pos-itaparica{object-position:center;transform:none}
