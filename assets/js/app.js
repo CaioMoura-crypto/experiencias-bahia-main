@@ -222,8 +222,15 @@ const WHATSAPP = '5571992535801';
     addRunway(morroSection, (sections.indexOf(morroSection) + 1) * 10 - 1);
   }
 
+  /* v23 (prévia): o top grudado depende da altura ATUAL da tela e da
+     altura ATUAL de cada seção. Se qualquer uma muda depois da
+     medição — barra do navegador some/volta (Android/Safari), fonte
+     troca, imagem lazy entra — o top velho faz a seção grudar cedo
+     demais e a próxima folha cobre o final dela sem exibir (corte
+     relatado pelo Caio no aparelho). Por isso remediar em toda
+     mudança de altura da tela e de altura de seção, sem ignorar
+     variação "pequena": era justamente a da barra (~56px). */
   let vh = window.innerHeight;
-  let lastWidth = window.innerWidth;
   const measure = () => {
     vh = window.innerHeight;
     for (const s of sections) {
@@ -231,6 +238,12 @@ const WHATSAPP = '5571992535801';
       s.style.setProperty('--stack-top', `${top.toFixed(1)}px`);
     }
     sync();
+  };
+  let measureFrame = 0;
+  const queueMeasure = () => {
+    if (!measureFrame) {
+      measureFrame = requestAnimationFrame(() => { measureFrame = 0; measure(); });
+    }
   };
   let frame = 0;
   const sync = () => {
@@ -255,16 +268,22 @@ const WHATSAPP = '5571992535801';
   };
   const queue = () => { if (!frame) frame = requestAnimationFrame(sync); };
   window.addEventListener('scroll', queue, { passive: true });
-  /* Barra do Safari sumindo/voltando muda só a altura: ignorar variação
-     pequena para o top grudado não oscilar; remediar em rotação/largura. */
-  window.addEventListener('resize', () => {
-    if (window.innerWidth !== lastWidth || Math.abs(window.innerHeight - vh) > 140) {
-      lastWidth = window.innerWidth;
-      measure();
-    } else {
-      queue();
-    }
-  });
+  /* Barra do navegador sumindo/voltando muda a altura da tela: o top
+     acompanha na hora (rAF), senão a base da seção grudada fica fora
+     da tela e a próxima folha cobre o final sem exibir. */
+  window.addEventListener('resize', queueMeasure);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', queueMeasure);
+  }
+  window.addEventListener('orientationchange', queueMeasure);
+  /* Seção que cresce depois da medição (fonte, imagem lazy) remede. */
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(queueMeasure);
+    sections.forEach((s) => ro.observe(s));
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(queueMeasure);
+  }
   window.addEventListener('load', measure);
   measure();
 })();
