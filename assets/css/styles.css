@@ -486,38 +486,3 @@ html.stack-on main > section.intro-full{background:var(--deep2)}
   .intro-full .facts strong{flex:none}
   .intro-full .facts span{text-align:right}
 }
-
-/* ---------- v17 (prévia): hero mobile — botões menores e iguais, foto recentrada ---------- */
-@media(max-width:680px){
-  .hero img.bg{transform:scale(1.14);transform-origin:50% 0;object-position:64% 6%}
-  .hero-actions{gap:10px;margin-top:22px}
-  .hero-actions .btn{height:52px;min-height:52px;padding:13px 24px;border-radius:10px}
-  .hero-actions .btn-1{font-size:16px}
-  .hero-actions .btn-2{font-size:15px}
-}
-
-/* ---------- v17b (prévia): hero mobile em 3 tamanhos ----------
-   Print real do Caio (Android 6,7", ~412x915): botões pesavam e
-   título/texto disputavam com o rosto. Botões 48px iguais nos três
-   tamanhos, título menor no celular e foto recentrada por altura. */
-@media(max-width:680px){
-  .hero h1{font-size:38px;line-height:1.04}
-  .hero .lead{font-size:16px;line-height:1.5;margin-top:14px}
-  .hero-inner{padding-bottom:34px}
-  .hero-actions{gap:10px;margin-top:20px}
-  .hero-actions .btn{height:48px;min-height:48px;padding:11px 22px}
-  .hero-actions .btn-1{font-size:15.5px}
-  .hero-actions .btn-2{font-size:15px}
-  .hero img.bg{transform:scale(1.30);transform-origin:48% 38%;object-position:48% 4%}
-}
-/* telas baixas (360x740): título ainda menor p/ rosto respirar */
-@media(max-width:680px) and (max-height:780px){
-  .hero h1{font-size:35px}
-  .hero-inner{padding-bottom:28px}
-  .hero img.bg{transform:scale(1.34);transform-origin:48% 34%;object-position:48% 2%}
-}
-/* telas altas (412x915, aparelho do Caio): foto desce um pouco,
-   rosto fica entre título e texto, sem zoom extra */
-@media(max-width:680px) and (min-height:880px){
-  .hero img.bg{transform:scale(1.26);transform-origin:48% 42%;object-position:48% 10%}
-}
