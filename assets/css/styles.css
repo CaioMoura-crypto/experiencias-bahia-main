@@ -523,3 +523,13 @@ html.stack-on main > section.intro-full{background:var(--deep2)}
 @media (max-width:680px){
   main > section:has(img[alt*="Morro de São Paulo"]){padding-bottom:44px}
 }
+
+/* v24 prévia: seção intro cheia na tela do iPhone.
+   100svh = tela com as barras do Safari visíveis; ao rolar, as barras
+   somem, a tela visível cresce (lvh) e a seção ficava curta, com a
+   anterior aparecendo no topo e a próxima já subindo embaixo.
+   100lvh = tela cheia com barras escondidas, estável durante o scroll
+   (dvh mudaria a altura no meio do scroll). Com as barras visíveis a
+   seção fica um pouco mais alta que a área visível e o stack rola ela
+   inteira antes de grudar — sem corte, próxima só sobe depois. */
+.intro-full{min-height:100svh;min-height:100lvh}
