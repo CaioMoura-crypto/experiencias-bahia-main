@@ -521,5 +521,5 @@ html.stack-on main > section.intro-full{background:var(--deep2)}
 /* v21 prévia: faixa abaixo do Morro — pausa menor + respiro inferior
    da seção de destinos menor no mobile, folha final sobe logo */
 @media (max-width:680px){
-  main > section:has(img[alt*="Morro de São Paulo"]){padding-bottom:28px}
+  main > section:has(img[alt*="Morro de São Paulo"]){padding-bottom:44px}
 }
