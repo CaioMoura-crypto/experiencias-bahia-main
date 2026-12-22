@@ -239,7 +239,9 @@ const WHATSAPP = '5571992535801';
       const rect = layer.getBoundingClientRect();
       /* sombra da folha proporcional à entrada dela na tela */
       if (i > 0) {
-        const entry = Math.min(1, Math.max(0, (vh - rect.top) / 64));
+        /* v20: sombra só depois que a folha entrou 56px — antes disso
+           ela vazava sobre a pausa como faixa de outra cor (print do Caio) */
+        const entry = Math.min(1, Math.max(0, (vh - rect.top - 56) / 64));
         layer.style.setProperty('--stack-shadow', (0.22 * entry).toFixed(3));
       }
       /* esmaece conforme a próxima folha cobre esta */

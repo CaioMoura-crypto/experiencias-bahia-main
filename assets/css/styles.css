@@ -370,7 +370,9 @@ html.stack-on main > section > *{opacity:var(--stack-opacity,1)}
    atrás da seção grudada (fundo da mesma cor dela): a seção fica parada
    e visível por mais 50svh de scroll antes de a próxima folha subir.
    Só existe com stack-on; sem JS/reduced-motion não há pausa. */
-.stack-runway{height:50svh;pointer-events:none}
+/* v20 (prévia): pausa na mesma cor/papel da seção de destinos, sem
+   emenda — fundo explícito igual ao da seção, não depende do cálculo */
+.stack-runway{height:50svh;pointer-events:none;background:var(--paper)}
 /* footer é o último: borda superior RETA, sem rounded (v7i) */
 html.stack-on .site-footer{
   position:relative;
