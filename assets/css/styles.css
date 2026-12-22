@@ -372,7 +372,7 @@ html.stack-on main > section > *{opacity:var(--stack-opacity,1)}
    Só existe com stack-on; sem JS/reduced-motion não há pausa. */
 /* v20 (prévia): pausa na mesma cor/papel da seção de destinos, sem
    emenda — fundo explícito igual ao da seção, não depende do cálculo */
-.stack-runway{height:50svh;pointer-events:none;background:var(--paper)}
+.stack-runway{height:16svh;pointer-events:none;background:var(--paper)}
 /* footer é o último: borda superior RETA, sem rounded (v7i) */
 html.stack-on .site-footer{
   position:relative;
@@ -516,4 +516,10 @@ html.stack-on main > section.intro-full{background:var(--deep2)}
   .hero img.bg{height:57%;object-position:56% 16%}
   .hero h1{font-size:35px}
   .hero-inner{padding-bottom:26px}
+}
+
+/* v21 prévia: faixa abaixo do Morro — pausa menor + respiro inferior
+   da seção de destinos menor no mobile, folha final sobe logo */
+@media (max-width:680px){
+  main > section:has(img[alt*="Morro de São Paulo"]){padding-bottom:28px}
 }
