@@ -666,3 +666,156 @@ html.stack-on main > section:first-child > *{opacity:1}
 .cta-grid-foto{grid-template-rows:none}
 .cta-grid-foto .cta-foto{grid-row:auto}
 .cta-acao{margin-top:30px}
+
+/* ---------- v3 Experiências (prévia, Caio 2026-12-23): página refeita limpa.
+   Um ritmo só de respiro, texto sem redundância, galeria Embarcações por
+   categoria sem nome de barco. Escopo .xp- : nenhuma outra página muda. */
+.page-hero.xp-hero{padding:128px 0 64px}
+.xp-hero .lead{margin-top:16px;max-width:46ch}
+.xp-section{padding:88px 0}
+.xp-rows{display:grid}
+.xp-row{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center;
+  padding:44px 0;border-bottom:1px solid var(--line)}
+.xp-row:first-child{padding-top:0}
+.xp-row:last-child{padding-bottom:0;border-bottom:0}
+.xp-photo{margin:0}
+.xp-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.xp-cap{font-size:15px;font-weight:700;color:var(--sea)}
+.xp-copy h2{font-size:40px;margin-top:8px}
+.xp-desc{color:var(--muted);margin-top:14px;max-width:52ch}
+.xp-incl{margin-top:14px;font-weight:600;color:var(--ink)}
+.xp-actions{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.xp-actions .btn-1{border-radius:8px}
+.xp-actions .btn-3{border-radius:6px;min-height:52px;padding:13px 24px;font-size:16px}
+.xp-fleet h2{font-size:40px}
+.xp-fleet-lead{color:var(--muted);margin-top:12px}
+.xp-filter{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.xp-filter button{min-height:46px;padding:10px 18px;border:2px solid var(--deep);
+  border-radius:6px;background:transparent;color:var(--deep);
+  font:700 15px var(--sans);cursor:pointer;
+  transition:background 160ms var(--ease-out),color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.xp-filter button:active{transform:scale(.97)}
+.xp-filter button[aria-pressed="true"]{background:var(--deep);color:#fff}
+@media(hover:hover){.xp-filter button:hover{background:var(--deep);color:#fff}}
+.xp-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.xp-gallery figure{margin:0}
+.xp-gallery figure[hidden]{display:none}
+.xp-gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.xp-note{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:280px 1fr;gap:56px}
+.xp-note h3{font-size:24px}
+.xp-note p{color:var(--muted);max-width:62ch}
+@media(max-width:900px){
+  .xp-row{grid-template-columns:340px 1fr;gap:36px}
+  .xp-gallery{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:680px){
+  .page-hero.xp-hero{padding:104px 0 44px}
+  .xp-section{padding:56px 0}
+  .xp-row{grid-template-columns:1fr;gap:24px;padding:36px 0}
+  .xp-photo img{aspect-ratio:1/1}
+  .xp-copy h2,.xp-fleet h2{font-size:32px}
+  .xp-actions{margin-top:22px}
+  .xp-actions .btn{flex:1 1 100%}
+  .xp-filter{margin-top:24px}
+  .xp-gallery{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .xp-note{margin-top:44px;padding-top:28px;grid-template-columns:1fr;gap:10px}
+}
+
+/* ---------- v3 variante A (mobile): experiências compactas em lista +
+   galeria "A bordo" em faixa arrastável. Desktop intacto. ---------- */
+@media(max-width:680px){
+  .page-hero.xp-hero{padding:96px 0 30px}
+  .xp-hero h1{font-size:34px}
+  .xp-hero .lead{font-size:16px;margin-top:10px}
+  .xp-section{padding:36px 0}
+  /* experiências: foto pequena à esquerda, texto ao lado, ação embaixo */
+  .xp-row{grid-template-columns:128px 1fr;gap:6px 16px;padding:26px 0;align-items:start}
+  .xp-row:first-child{padding-top:2px}
+  .xp-photo{grid-row:1}
+  .xp-photo img{aspect-ratio:3/4;border-radius:6px}
+  .xp-copy{display:contents}
+  .xp-cap{grid-column:2;font-size:13.5px}
+  .xp-copy h2{grid-column:2;font-size:25px;margin-top:2px}
+  .xp-desc{grid-column:2;font-size:14.5px;line-height:1.5;margin-top:6px}
+  .xp-incl{grid-column:1/-1;font-size:14.5px;margin-top:10px}
+  .xp-actions{grid-column:1/-1;margin-top:14px;flex-wrap:nowrap;gap:10px}
+  .xp-actions .btn{flex:1 1 auto;min-height:50px;padding:12px 14px;font-size:15px}
+  .xp-actions .btn-3{flex:0 0 auto}
+  /* galeria: título curto, filtro numa fileira rolável, faixa com peek */
+  .xp-fleet h2{font-size:34px}
+  .xp-fleet-lead{margin-top:8px;font-size:15.5px}
+  .xp-filter{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:20px -22px 0;padding:2px 22px 6px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .xp-filter::-webkit-scrollbar{display:none}
+  .xp-filter button{flex:0 0 auto;min-height:44px;padding:9px 15px;font-size:14.5px;border-radius:6px}
+  .xp-gallery{display:flex;gap:12px;overflow-x:auto;margin:14px -22px 0;padding:2px 22px 10px;
+    scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .xp-gallery::-webkit-scrollbar{display:none}
+  .xp-gallery figure{flex:0 0 74%;scroll-snap-align:start}
+  .xp-gallery figure[hidden]{display:none}
+  .xp-gallery img{aspect-ratio:4/5;border-radius:8px}
+  .xp-note{margin-top:30px;padding-top:24px}
+}
+
+/* ---------- v3 variante A v2: página com corpo no mobile (destaque +
+   lista editorial) e carrossel infinito "A bordo" + lightbox. ---------- */
+.xp-gallery figure{cursor:pointer}
+.xp-lightbox{position:fixed;inset:0;z-index:60;background:rgba(4,20,28,.96);
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.xp-lightbox[hidden]{display:none}
+.xp-lightbox img{max-width:100%;max-height:88svh;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.xp-lb-close{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:8px;
+  background:#fff;color:var(--deep);font-size:30px;line-height:1;cursor:pointer}
+.xp-lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#dbe7f2;
+  font-size:14px;font-weight:600}
+@media(max-width:680px){
+  .xp-section{padding:44px 0}
+  /* destaque: primeira experiência foto grande, texto embaixo */
+  .xp-row:first-child{grid-template-columns:1fr;gap:18px;padding-bottom:34px}
+  .xp-row:first-child .xp-photo img{aspect-ratio:4/3}
+  .xp-row:first-child .xp-copy h2{font-size:31px}
+  .xp-row:first-child .xp-desc{font-size:16px}
+  /* demais: foto à esquerda, texto colado no topo ao lado */
+  .xp-row{grid-template-columns:148px 1fr;gap:0 18px;padding:32px 0;align-items:start}
+  .xp-copy{display:block;grid-column:2}
+  .xp-cap{font-size:13px}
+  .xp-copy h2{font-size:26px;margin-top:3px}
+  .xp-desc{font-size:14.5px;margin-top:8px}
+  .xp-incl{grid-column:1/-1;margin-top:16px}
+  .xp-actions{margin-top:16px}
+  .xp-photo img{aspect-ratio:4/5}
+  /* carrossel infinito */
+  .xp-gallery figure{flex-basis:79%}
+  .xp-gallery.is-single{justify-content:center}
+  .xp-gallery.is-single figure{flex-basis:88%}
+  .xp-gallery img{aspect-ratio:4/5}
+}
+@media(max-width:680px){
+  .xp-copy{display:contents}
+  .xp-photo{grid-row:1/span 3}
+  .xp-cap{grid-column:2;grid-row:1}
+  .xp-copy h2{grid-column:2;grid-row:2}
+  .xp-desc{grid-column:2;grid-row:3}
+  .xp-incl{grid-column:1/-1;grid-row:4}
+  .xp-actions{grid-column:1/-1;grid-row:5}
+  .xp-row:first-child .xp-photo{grid-row:auto;grid-column:1/-1}
+  .xp-row:first-child .xp-cap,.xp-row:first-child .xp-copy h2,
+  .xp-row:first-child .xp-desc{grid-column:1/-1;grid-row:auto}
+}
+.xp-lightbox{background:#04141c;height:100dvh}
+@media(max-width:680px){
+  .xp-row:first-child .xp-photo{grid-row:1}
+  .xp-row:first-child .xp-cap{grid-row:2}
+  .xp-row:first-child .xp-copy h2{grid-row:3}
+  .xp-row:first-child .xp-desc{grid-row:4}
+  .xp-row:first-child .xp-incl{grid-row:5}
+  .xp-row:first-child .xp-actions{grid-row:6}
+  .xp-section{padding:48px 0}
+  .xp-row{grid-template-columns:160px 1fr;padding:36px 0}
+  .xp-desc{font-size:15px;line-height:1.55}
+  .xp-gallery img{aspect-ratio:3/4}
+  .xp-note{margin-top:38px}
+}
+@media(max-width:680px){.xp-gallery figure{flex:0 0 79%}.xp-gallery.is-single figure{flex:0 0 88%}}
+@media(max-width:680px){.xp-gallery{scroll-padding-left:22px}}
