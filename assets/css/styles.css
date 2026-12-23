@@ -819,3 +819,11 @@ html.stack-on main > section:first-child > *{opacity:1}
 }
 @media(max-width:680px){.xp-gallery figure{flex:0 0 79%}.xp-gallery.is-single figure{flex:0 0 88%}}
 @media(max-width:680px){.xp-gallery{scroll-padding-left:22px}}
+
+/* correção Caio 2026-12-23: foto da lista editorial acompanha a altura
+   do texto ao lado, sem vão vazio embaixo dela no celular */
+@media(max-width:680px){
+  .xp-row:not(:first-child) .xp-photo{align-self:stretch}
+  .xp-row:not(:first-child) .xp-photo img{height:100%;aspect-ratio:auto}
+  .xp-row:not(:first-child) .xp-desc{font-size:14.5px;line-height:1.5}
+}
