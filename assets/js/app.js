@@ -433,6 +433,34 @@ const WHATSAPP = '5571992535801';
     touchX = null;
   }, { passive: true });
 
+
+  /* ----- passagem automática: avança sozinho, pausa no toque ----- */
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoTimer = null, resumeTimer = null, galVisible = false;
+  function slideW() {
+    const fig = gal.querySelector('figure');
+    if (!fig) return 0;
+    const gap = parseFloat(getComputedStyle(gal).columnGap) || 0;
+    return fig.getBoundingClientRect().width + gap;
+  }
+  function autoStep() {
+    if (!mobile() || current.length < 2 || !galVisible || !box.hidden || document.hidden) return;
+    gal.scrollBy({ left: slideW(), behavior: 'smooth' });
+  }
+  function startAuto() {
+    if (reduced || autoTimer) return;
+    autoTimer = setInterval(autoStep, 3000);
+  }
+  function pauseAuto() {
+    clearInterval(autoTimer); autoTimer = null;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(startAuto, 5000);
+  }
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
+    gal.addEventListener(ev, pauseAuto, { passive: true }));
+  new IntersectionObserver(es => { galVisible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(gal);
+  startAuto();
+
   let wasMobile = mobile();
   addEventListener('resize', () => {
     if (mobile() !== wasMobile) {
