@@ -611,3 +611,58 @@ html.stack-on main > section:first-child > *{opacity:1}
   .hero img.bg{width:122%;max-width:none;right:auto;object-position:center 42%}
   .hero::after{background:linear-gradient(90deg,rgba(8,34,61,.58) 0,rgba(8,34,61,.20) 52%,rgba(8,34,61,0) 74%),linear-gradient(180deg,rgba(8,34,61,.52) 0,rgba(8,34,61,0) 30%,rgba(8,34,61,.12) 62%,rgba(8,34,61,.62) 100%)}
 }
+
+/* ---------- v2 imagens (prévia, Caio 2026-12-23): cada foto no espaço da sua experiência.
+   Foto vertical em container retrato; nada de prato representando remo nem Antartic repetida. ---------- */
+/* home: três experiências em cards retrato iguais */
+.feature-grid-3{grid-template-columns:repeat(3,1fr)}
+.feature-grid-3 .exp-card{aspect-ratio:3/4;min-height:0}
+.feature-grid-3 .exp-card h3{font-size:27px}
+@media(max-width:900px) and (min-width:761px){
+  .feature-grid-3{grid-template-columns:repeat(3,1fr)}
+  .feature-grid-3 .exp-card h3{font-size:21px}
+  .feature-grid-3 .exp-card p{display:none}
+  .feature-grid-3 .exp-card .cap{padding:16px}
+}
+@media(max-width:760px){
+  .feature-grid-3{grid-template-columns:1fr}
+  .feature-grid-3 .exp-card{aspect-ratio:4/5}
+}
+/* home: faixa gastronômica com a salada em painel retrato, não fundo lavado */
+.cta-grid-foto{grid-template-columns:1.1fr .9fr;grid-template-rows:auto auto;row-gap:28px}
+.cta-grid-foto .cta-foto{grid-column:2;grid-row:1/3;margin:0;align-self:center}
+.cta-foto img{width:100%;aspect-ratio:4/5;max-height:540px;object-fit:cover;border-radius:4px}
+@media(max-width:900px){
+  .cta-grid-foto{grid-template-columns:1fr}
+  .cta-grid-foto .cta-foto{grid-column:1;grid-row:auto}
+  .cta-foto img{aspect-ratio:4/3;max-height:none}
+}
+/* experiências: mídia retrato por experiência, com legenda curta */
+.exp-row{grid-template-columns:460px 1fr}
+.exp-media{display:grid;gap:10px}
+.exp-media-3{grid-template-columns:repeat(3,1fr)}
+.exp-media figure{margin:0}
+.exp-media img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:4px}
+.exp-media-1{max-width:340px}
+.exp-media-1 img{aspect-ratio:4/5}
+.exp-media figcaption,.gallery-2 figcaption{margin-top:7px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.35}
+@media(max-width:900px){
+  .exp-row{grid-template-columns:1fr}
+  .exp-media-1{max-width:none}
+  .exp-media-1 img{aspect-ratio:4/5}
+}
+/* topo interno sem foto: respiro pra navbar */
+.page-hero:not(.photo-band){padding:128px 0 72px}
+@media(max-width:680px){.page-hero:not(.photo-band){padding:104px 0 52px}}
+/* detalhe: capa com as duas lanchas lado a lado */
+.detail-cover-duo{display:grid;grid-template-columns:1fr 1fr}
+.detail-cover-duo figure{position:relative;margin:0;overflow:hidden}
+.detail-cover-duo img{width:100%;height:100%;object-fit:cover}
+.detail-cover-duo figcaption{position:absolute;left:18px;bottom:16px;z-index:3;background:rgba(8,34,61,.74);color:#fff;
+  padding:4px 10px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:.04em}
+/* detalhe: galeria retrato com legenda */
+.gallery-2 figure{margin:0}
+.gallery-2 img{height:auto;aspect-ratio:4/5}
+.cta-grid-foto{grid-template-rows:none}
+.cta-grid-foto .cta-foto{grid-row:auto}
+.cta-acao{margin-top:30px}
