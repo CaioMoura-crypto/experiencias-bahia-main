@@ -827,3 +827,22 @@ html.stack-on main > section:first-child > *{opacity:1}
   .xp-row:not(:first-child) .xp-photo img{height:100%;aspect-ratio:auto}
   .xp-row:not(:first-child) .xp-desc{font-size:14.5px;line-height:1.5}
 }
+
+/* footer centralizado só no celular (Caio, 2026-12-24): marca, navegação,
+   ícones e créditos no eixo do meio, um embaixo do outro. Desktop fica
+   como estava (marca à esquerda, navegação à direita).
+   text-indent compensa o letter-spacing que sobra à direita de cada
+   linha da marca, senão o texto centrado fica torto pra esquerda. */
+@media(max-width:680px){
+  .site-footer{text-align:center}
+  .footer-top{flex-direction:column;align-items:center;justify-content:center;gap:24px}
+  .brand-footer{flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .brand-footer .brand-name{align-items:center;text-align:center}
+  .brand-footer .brand-name strong{text-indent:.14em}
+  .brand-footer .brand-name span{text-indent:.22em}
+  .brand-footer .brand-name em{text-indent:.06em}
+  .footer-nav{justify-content:center}
+  .site-footer .credits{text-align:center}
+  .footer-ig-panel{right:50%;transform:translate(50%,-8px)}
+  .footer-ig-panel.is-open{transform:translate(50%,0)}
+}
